@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO মেটা ট্যাগ -->
+    <title>SAGOR AI - ইমেজ কর্নার রাউন্ডার টুল | ফ্রি অনলাইন ফটো এডিটর</title>
+    <meta name="description" content="SAGOR AI দিয়ে আপনার ছবির কর্নার রাউন্ড করুন সহজে। এটি একটি ফ্রি অনলাইন টুল যা ট্রান্সপারেন্ট ব্যাকগ্রাউন্ড সহ ছবি ডাউনলোড করতে সাহায্য করে।">
+    <meta name="keywords" content="image rounder, corner radius, online photo editor, sagor ai, png maker, round corners">
+    <meta name="author" content="SAGOR AI">
+    <meta property="og:title" content="SAGOR AI - ইমেজ কর্নার রাউন্ডার টুল">
+    <meta property="og:description" content="আপনার ছবির কর্নার রাউন্ড করুন মাত্র কয়েক সেকেন্ডে। সম্পূর্ণ ফ্রি এবং সহজ।">
+    <meta property="og:image" content="https://picsum.photos/seed/sagorai/1200/630.jpg">
+    <meta property="og:url" content="https://yourusername.github.io/sagor-ai">
+    <meta property="og:type" content="website">
+
+    <!-- ফন্ট এবং আইকন -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* CSS ভেরিয়েবল এবং রিসেট */
+        :root {
+            --primary-gradient: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+            --bg-dark: #0f172a;
+            --panel-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --accent-color: #c13584;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* হেডার ডিজাইন */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+            letter-spacing: 1px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        /* বিজ্ঞাপনের জায়গা (টপ ব্যানার) */
+        .ad-top-container {
+            width: 100%;
+            max-width: 970px;
+            height: 90px;
+            margin: 20px auto;
+            background: #1e293b;
+            border: 2px dashed #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* মেইন কন্টেইনার */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 5%;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tool-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        /* কন্ট্রোল প্যানেল (বাম পাশ) */
+        .controls-panel {
+            background: var(--panel-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid var(--border-color);
+            height: fit-content;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text-main);
+            border-left: 4px solid #e1306c;
+            padding-left: 10px;
+        }
+
+        /* ফাইল আপলোড এরিয়া */
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-area:hover, .upload-area.dragover {
+            border-color: #e1306c;
+            background: rgba(225, 48, 108, 0.05);
+        }
+
+        .upload-area input[type="file"] {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .upload-area:hover .upload-icon {
+            transform: translateY(-5px);
+            color: #e1306c;
+        }
+
+        /* স্লাইডার এবং বাটন */
+        .slider-group {
+            margin-top: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            background: #334155;
+            border-radius: 5px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(225, 48, 108, 0.5);
+            transition: transform 0.2s;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .value-display {
+            font-weight: 600;
+            color: #e1306c;
+            float: right;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(225, 48, 108, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(225, 48, 108, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.05);
+            color: white;
+        }
+
+        /* প্রিভিউ এরিয়া (ডান পাশ) */
+        .preview-panel {
+            background: var(--panel-bg);
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            min-height: 400px;
+            background-image: 
+                linear-gradient(45deg, #1e293b 25%, transparent 25%), 
+                linear-gradient(-45deg, #1e293b 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #1e293b 75%), 
+                linear-gradient(-45deg, transparent 75%, #1e293b 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            position: relative;
+        }
+
+        #canvas {
+            max-width: 100%;
+            max-height: 60vh;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: border-radius 0.2s ease;
+        }
+
+        .placeholder-text {
+            position: absolute;
+            color: var(--text-muted);
+            text-align: center;
+            pointer-events: none;
+        }
+
+        /* সোশ্যাল বার অ্যাড স্পেস */
+        .ad-social-bar {
+            width: 100%;
+            max-width: 1200px;
+            margin: 40px auto;
+            height: 150px; /* উচ্চতা পরিবর্তনযোগ্য */
+            background: #1e293b;
+            border: 2px dashed #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            border-radius: 12px;
+        }
+
+        /* ফুটার */
+        footer {
+            background: #0f172a;
+            padding: 30px 5%;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            margin-top: auto;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .social-links a {
+            color: var(--text-muted);
+            margin: 0 10px;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #e1306c;
+        }
+
+        /* টোস্ট নোটিফিকেশন */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--panel-bg);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            border-left: 5px solid #e1306c;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* রেসপন্সিভ মিডিয়া কুয়েরি */
+        @media (max-width: 768px) {
+            .tool-container {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-panel {
+                min-height: 300px;
+                order: -1; /* মোবাইলে প্রিভিউ আগে দেখানোর জন্য, অথবা order সরালে পরে দেখাবে */
+            }
+
+            header {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* এনিমেশন */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- হেডার -->
+    <header>
+        <a href="#" class="logo">SAGOR AI</a>
+        <nav>
+            <!-- মেনু আইটেম প্রয়োজনে যোগ করা যাবে -->
+        </nav>
+    </header>
+
+    <!-- টপ অ্যাড প্লেসমেন্ট -->
+    <div class="ad-top-container">
+        <p>এখানে বিজ্ঞাপন কোড বসান (Top Banner Ad - 970x90)</p>
+    </div>
+
+    <main>
+        <div class="tool-container">
+            <!-- বাম পাশ: কন্ট্রোলস -->
+            <div class="controls-panel">
+                <h2 class="section-title">সেটিংস</h2>
+                
+                <!-- আপলোড এরিয়া -->
+                <div class="upload-area" id="dropArea">
+                    <input type="file" id="imageUpload" accept="image/png, image/jpeg, image/jpg, image/webp">
+                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                    <h3>ছবি আপলোড করুন</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">অথবা ড্র্যাগ এন্ড ড্রপ করুন</p>
+                </div>
+
+                <!-- কর্নার রেডিয়াস স্লাইডার -->
+                <div class="slider-group">
+                    <label for="radiusSlider">
+                        কর্নার রাউন্ডনেস 
+                        <span id="radiusValue" class="value-display">0px</span>
+                    </label>
+                    <input type="range" id="radiusSlider" min="0" max="500" value="0">
+                </div>
+
+                <!-- অ্যাকশন বাটন -->
+                <button id="downloadBtn" class="btn btn-primary" disabled>
+                    <i class="fas fa-download"></i> ডাউনলোড করুন
+                </button>
+                <button id="resetBtn" class="btn btn-secondary">
+                    <i class="fas fa-redo"></i> রিসেট
+                </button>
+            </div>
+
+            <!-- ডান পাশ: প্রিভিউ -->
+            <div class="preview-panel">
+                <canvas id="canvas"></canvas>
+                <div class="placeholder-text" id="placeholderText">
+                    <i class="fas fa-image" style="font-size: 3rem; margin-bottom: 10px; opacity: 0.3;"></i>
+                    <p>প্রিভিউ এখানে দেখা যাবে</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- সোশ্যাল বার / নেটিভ অ্যাড প্লেসমেন্ট -->
+    <div class="ad-social-bar">
+        <p>এখানে বিজ্ঞাপন কোড বসান (Social Bar / Native Ad)</p>
+    </div>
+
+    <!-- ফুটার -->
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+        </div>
+        <p style="margin-top: 15px;">&copy; ২০২৪ SAGOR AI। সর্বস্বত্ব সংরক্ষিত।</p>
+    </footer>
+
+    <!-- টোস্ট নোটিফিকেশন কন্টেইনার -->
+    <div id="toast" class="toast">
+        <i class="fas fa-info-circle"></i>
+        <span id="toastMsg">মেসেজ</span>
+    </div>
+
+    <script>
+        // DOM এলিমেন্ট সিলেক্ট করা হলো
+        const imageUpload = document.getElementById('imageUpload');
+        const dropArea = document.getElementById('dropArea');
+        const radiusSlider = document.getElementById('radiusSlider');
+        const radiusValue = document.getElementById('radiusValue');
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const placeholderText = document.getElementById('placeholderText');
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMsg');
+
+        // গ্লোবাল ভেরিয়েবল
+        let originalImage = null;
+        let fileName = 'rounded-image.png';
+
+        // ছবি আপলোড হ্যান্ডলার
+        imageUpload.addEventListener('change', handleImageUpload);
+
+        // ড্র্যাগ এন্ড ড্রপ ফাংশনালিটি
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropArea.addEventListener(eventName, () => dropArea.classList.add('dragover'), false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, () => dropArea.classList.remove('dragover'), false);
+        });
+
+        dropArea.addEventListener('drop', handleDrop, false);
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            if(files.length > 0) {
+                imageUpload.files = files;
+                handleImageUpload();
+            }
+        }
+
+        function handleImageUpload() {
+            const file = imageUpload.files[0];
+            if (!file) return;
+
+            // ফাইল টাইপ চেক
+            if (!file.type.match('image.*')) {
+                showToast("অনুগ্রহ করে একটি ইমেজ ফাইল আপলোড করুন।", "error");
+                return;
+            }
+
+            fileName = file.name.split('.')[0] + '-rounded.png';
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                originalImage = new Image();
+                originalImage.onload = function() {
+                    // ক্যানভাস সেটআপ
+                    canvas.width = originalImage.width;
+                    canvas.height = originalImage.height;
+                    
+                    // UI আপডেট
+                    placeholderText.style.display = 'none';
+                    downloadBtn.disabled = false;
+                    
+                    // স্লাইডারের সর্বোচ্চ মান সেট করা (ছবির ছোট দিকের অর্ধেক)
+                    const minDimension = Math.min(canvas.width, canvas.height);
+                    radiusSlider.max = minDimension / 2;
+                    radiusSlider.value = minDimension / 10; // ডিফল্ট ভ্যালু ১০%
+                    
+                    updateRadiusDisplay();
+                    drawRoundedImage();
+                    showToast("ছবি সফলভাবে আপলোড হয়েছে!");
+                }
+                originalImage.src = e.target.result;
+            }
+            reader.readAsDataURL(file);
+        }
+
+        // স্লাইডার চেঞ্জ ইভেন্ট
+        radiusSlider.addEventListener('input', function() {
+            updateRadiusDisplay();
+            if (originalImage) {
+                // পারফরম্যান্সের জন্য requestAnimationFrame ব্যবহার করা ভালো
+                window.requestAnimationFrame(drawRoundedImage);
+            }
+        });
+
+        function updateRadiusDisplay() {
+            radiusValue.textContent = radiusSlider.value + 'px';
+        }
+
+        // ক্যানভাসে রাউন্ডেড ইমেজ আঁকা
+        function drawRoundedImage() {
+            if (!originalImage) return;
+
+            const radius = parseInt(radiusSlider.value);
+            const w = canvas.width;
+            const h = canvas.height;
+
+            // ক্যানভাস ক্লিয়ার করা
+            ctx.clearRect(0, 0, w, h);
+
+            // টেম্পোরারি ক্যানভাস বা লজিক ব্যবহার করে ক্লিপিং করা
+            ctx.save();
+            
+            // রাউন্ডেড রেক্ট পাথ তৈরি করা
+            ctx.beginPath();
+            ctx.moveTo(radius, 0);
+            ctx.lineTo(w - radius, 0);
+            ctx.quadraticCurveTo(w, 0, w, radius);
+            ctx.lineTo(w, h - radius);
+            ctx.quadraticCurveTo(w, h, w - radius, h);
+            ctx.lineTo(radius, h);
+            ctx.quadraticCurveTo(0, h, 0, h - radius);
+            ctx.lineTo(0, radius);
+            ctx.quadraticCurveTo(0, 0, radius, 0);
+            ctx.closePath();
+
+            // ক্লিপ করা (এই পাথের বাইরের অংশ কাটা পড়বে)
+            ctx.clip();
+
+            // অরিজিনাল ছবি আঁকা
+            ctx.drawImage(originalImage, 0, 0);
+
+            ctx.restore();
+        }
+
+        // ডাউনলোড বাটন
+        downloadBtn.addEventListener('click', function() {
+            if (!originalImage) return;
+
+            // ডাউনলোড লিঙ্ক তৈরি করা
+            const link = document.createElement('a');
+            link.download = fileName;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            
+            showToast("ডাউনলোড শুরু হয়েছে...");
+        });
+
+        // রিসেট বাটন
+        resetBtn.addEventListener('click', function() {
+            originalImage = null;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            placeholderText.style.display = 'block';
+            radiusSlider.value = 0;
+            updateRadiusDisplay();
+            downloadBtn.disabled = true;
+            imageUpload.value = '';
+            showToast("সেটিংস রিসেট করা হয়েছে।");
+        });
+
+        // টোস্ট মেসেজ ফাংশন
+        function showToast(message, type = "success") {
+            toastMsg.textContent = message;
+            toast.style.borderLeftColor = type === "error" ? "#ff4757" : "#e1306c";
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
